@@ -174,7 +174,7 @@ Choose **1**, then open **http://localhost:5173**.
 
 ## Acknowledgements
 
-- Supervisor: **Mr Lim De Yi**, for guidance throughout the project
+- Supervisor: **Mr Lim De Yi**
 
 ## Contact
 
