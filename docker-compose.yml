@@ -1,0 +1,33 @@
+services:
+  rag:
+    build:
+      context: ./backend
+      dockerfile: rag/Dockerfile
+    env_file:
+      - ./backend/.env
+    ports:
+      - "8000:8000"
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    env_file:
+      - ./backend/.env
+    environment:
+      RAG_URL: http://rag:8000
+    depends_on:
+      - rag
+    ports:
+      - "3000:3000"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    env_file:
+      - ./frontend/.env
+    depends_on:
+      - backend
+    ports:
+      - "5173:5173"

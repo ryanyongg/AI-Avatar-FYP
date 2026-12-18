@@ -1,0 +1,32 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;900&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --leva-sizes-rootWidth: 340px;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+}
+
+/* Main body background */
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  background-color: #000; /* fallback color */
+  background-image: url("/NYP3D.jpg");
+  background-size: cover; /* ensures the image fills the screen */
+  background-position: center center; /* centers the image */
+  background-repeat: no-repeat; /* avoids repeating tiles */
+  background-attachment: fixed; /* optional: keeps background still when scrolling */
+  color: #fff; /* optional: ensures text contrast */
+}
+
+/* Green screen toggle mode (for compositing) */
+body.greenScreen {
+  background-color: #00ff00;
+  background-image: none;
+}
