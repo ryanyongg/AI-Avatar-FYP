@@ -2,7 +2,7 @@
 
 A real-time **3D AI assistant** that answers questions about NYP's **Diploma in AI & Data Engineering (DADE)**. Visitors type or speak a question, and the avatar replies out loud with synced lip movements, using answers grounded in the official DADE webpage.
 
-Final Year Project for the Diploma in AI & Data Engineering (Nanyang Polytechnic), by **Ryan Yong**, supervised by Mr Lim De Yi.
+Final Year Project for the Diploma in AI & Data Engineering (Nanyang Polytechnic), by **Ryan Yong**.
 
 ---
 
