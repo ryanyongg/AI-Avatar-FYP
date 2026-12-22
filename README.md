@@ -4,6 +4,8 @@ A real-time **3D AI assistant** that answers questions about NYP's **Diploma in 
 
 Final Year Project for the Diploma in AI & Data Engineering (Nanyang Polytechnic), by **Ryan Yong**.
 
+**Case study:** [ryanyongg.github.io/AI-Avatar-FYP](https://ryanyongg.github.io/AI-Avatar-FYP/) ([PDF](docs/case-study.pdf))
+
 ---
 
 ## Why it was built

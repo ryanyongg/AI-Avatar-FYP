@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Avatar: a 3D virtual assistant for NYP open houses</title>
+<meta name="description" content="Final Year Project case study: a 3D AI avatar that answers questions about NYP's Diploma in AI and Data Engineering with grounded answers, speech and lip sync.">
+<style>
+  :root { --ink: #1f2328; --muted: #59636e; --rule: #d8dee4; --accent: #1f6feb; --soft: #f6f8fa; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); background: #fff; font: 17px/1.65 Georgia, "Times New Roman", serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 56px 24px 80px; }
+  h1, h2, h3, .meta, table, .links, footer, .flow, .facts { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.01em; }
+  .subtitle { color: var(--muted); font-size: 1.1rem; margin: 0 0 16px; }
+  .meta { color: var(--muted); font-size: 0.9rem; margin: 0 0 8px; }
+  .links { font-size: 0.9rem; margin: 0 0 32px; }
+  .links a { margin-right: 16px; }
+  h2 { font-size: 1.35rem; margin: 44px 0 12px; padding-top: 16px; border-top: 1px solid var(--rule); }
+  h3 { font-size: 1.05rem; margin: 24px 0 8px; }
+  a { color: var(--accent); }
+  p { margin: 0 0 16px; }
+  ul, ol { padding-left: 22px; margin: 0 0 16px; }
+  li { margin-bottom: 6px; }
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 4px; margin: 0 0 32px; font-size: 0.85rem; }
+  .facts div { background: var(--soft); padding: 12px 14px; }
+  .facts b { display: block; color: var(--muted); font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 2px; }
+  .flow { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 4px; margin: 20px 0 8px; font-size: 0.78rem; }
+  .flow span.box { flex: 1 1 0; display: flex; flex-direction: column; justify-content: center; border: 1px solid var(--rule); background: var(--soft); border-radius: 4px; padding: 8px 4px; line-height: 1.3; text-align: center; }
+  .flow span.arrow { align-self: center; }
+  .flow span.box small { display: block; color: var(--muted); }
+  .flow span.arrow { color: var(--muted); }
+  .caption { color: var(--muted); font: 0.85rem/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; margin: 0 0 20px; }
+  .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 12px 0 20px; line-height: 1.45; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { background: var(--soft); font-weight: 600; }
+  tr.pick td { font-weight: 600; }
+  footer { color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--rule); margin-top: 56px; padding-top: 16px; line-height: 1.5; }
+  @media (max-width: 600px) { body { font-size: 16px; } main { padding: 32px 16px 56px; } h1 { font-size: 1.7rem; }
+    .facts { grid-template-columns: repeat(2, 1fr); }
+    .flow { flex-direction: column; } .flow span.arrow { transform: rotate(90deg); }
+    table { font-size: 0.8rem; } th, td { padding: 6px; } }
+  @media print {
+    @page { size: A4; margin: 15mm 16mm 16mm; }
+    body { font-size: 10.5pt; line-height: 1.45; }
+    main { max-width: none; padding: 0; }
+    .links { display: none; }
+    h2 { margin-top: 14pt; break-after: avoid; }
+    .flow, .facts { break-inside: avoid; }
+    tr { break-inside: avoid; }
+    footer { margin-top: 10pt; padding-top: 6pt; }
+    h2 { padding-top: 10pt; }
+    h2, h3 { break-after: avoid; }
+    a { color: var(--ink); text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<h1>AI Avatar: a 3D virtual assistant for NYP open houses</h1>
+<p class="subtitle">A talking 3D avatar that answers visitors' questions about the Diploma in AI &amp; Data Engineering, using answers grounded in the official course page.</p>
+<p class="meta">Ryan Yong &middot; Final Year Project, Diploma in AI &amp; Data Engineering, Nanyang Polytechnic</p>
+<p class="links"><a href="https://github.com/ryanyongg/AI-Avatar-FYP">Code on GitHub</a><a href="case-study.pdf">PDF version</a></p>
+
+<div class="facts">
+<div><b>Supervisor</b>Mr Lim De Yi</div>
+<div><b>Type</b>Final Year Project</div>
+<div><b>Core</b>RAG, LLM, speech, 3D</div>
+<div><b>Runs on</b>Browser + Docker</div>
+</div>
+
+<h2>The problem</h2>
+<p>At open houses and school visits, visitors ask the same questions about the diploma again and again: course structure, entry requirements, internships and careers. Staff repeat the same explanations all day, and static web pages don't hold visitors' attention.</p>
+<p>The goal was an assistant that gives accurate, consistent answers, keeps visitors engaged, and takes some of the load off staff during events.</p>
+
+<h2>What I built</h2>
+<p>Visitors type or speak a question in the browser. The avatar answers out loud, with lip movements synced to its voice and the answer shown in timed subtitle bubbles. Every course answer comes from the official course web page, not from the language model's own memory.</p>
+
+<div class="flow" aria-label="System flow">
+<span class="box">Question<small>text or voice</small></span><span class="arrow">&rarr;</span>
+<span class="box">Find facts<small>course page search</small></span><span class="arrow">&rarr;</span>
+<span class="box">Write answer<small>DeepSeek V3</small></span><span class="arrow">&rarr;</span>
+<span class="box">Speak<small>ElevenLabs</small></span><span class="arrow">&rarr;</span>
+<span class="box">Lip sync<small>Rhubarb</small></span><span class="arrow">&rarr;</span>
+<span class="box">3D avatar<small>React Three Fiber</small></span>
+</div>
+<p class="caption">The system runs as three parts, each in its own Docker container: a Python retrieval server, a Node.js backend and a React frontend.</p>
+
+<h3>Grounding answers in the course page</h3>
+<p>Language models can make things up, which is a real risk when the answer is an entry requirement. So the assistant answers course questions only from the official page, using retrieval-augmented generation (RAG):</p>
+<ol>
+<li>Scrape the course page and clean out navigation, repeated elements and broken HTML.</li>
+<li>Split it by heading and label each section, for example entry requirements, modules, internships or careers.</li>
+<li>Cut the text into chunks of about 300 words, embed them with MiniLM-L6-v2, and search them with FAISS.</li>
+<li>Rerank the results: translate everyday words into official terms (such as "cut off"), detect the topic, and boost snippets from the matching section.</li>
+</ol>
+<p>The backend also sorts each question as academic, casual, combined or unknown, so small talk doesn't trigger a course lookup.</p>
+
+<h3>Making the avatar feel natural</h3>
+<ul>
+<li>Idle and talking animations run together and blend smoothly, so the avatar doesn't jump between poses.</li>
+<li>Mouth shapes follow the speech's sound timings, easing between shapes instead of snapping.</li>
+<li>Long answers are split into 13-word subtitle bubbles timed to the audio.</li>
+</ul>
+
+<h2>Key decision: which language model</h2>
+<p>I tested several models with the same questions and the same retrieved context. The answers had to stay within the facts and come back in strict JSON, so the backend could pass them on to speech and subtitles.</p>
+<div class="scroll"><table>
+<thead><tr><th>Model</th><th>What happened</th></tr></thead>
+<tr><td>Qwen 2.5</td><td>Detailed, but sometimes added content that wasn't in the context, and struggled with strict JSON</td></tr>
+<tr><td>Phi-3 Mini</td><td>Fast, but answers were sometimes too short or incomplete, and formatting varied</td></tr>
+<tr><td>Local models (Ollama)</td><td>Speed depended heavily on the laptop; grounding was inconsistent</td></tr>
+<tr class="pick"><td>DeepSeek V3 (chosen)</td><td>Stayed within the context, returned clean JSON, had steady latency and was cost-efficient</td></tr>
+</table></div>
+<p>Asked "How long is the diploma?", Qwen 2.5 added speculation about outside programmes, Phi-3 Mini answered correctly but bluntly, and a local LLaMA model was vague. DeepSeek V3 answered: "The Diploma in AI and Data Engineering has a duration of 3 years."</p>
+
+<h2>Problems I solved</h2>
+<div class="scroll"><table>
+<thead><tr><th>Problem</th><th>Fix</th></tr></thead>
+<tr><td>The avatar distorted and drifted. The downloaded animations had bones the avatar model doesn't have, plus root motion and scale changes.</td><td>Cleaned every animation clip to keep only the avatar's own bones, and removed root motion and scale tracks.</td></tr>
+<tr><td>Lip sync froze or went out of sync, because the lip-sync tool sometimes couldn't read the audio.</td><td>Converted all audio to standard WAV first, and added a fallback so the mouth keeps moving even if timing extraction fails.</td></tr>
+<tr><td>Questions about modules or internships got the general course overview.</td><td>Added query normalisation, topic detection and section-aware reranking.</td></tr>
+<tr><td>The scraped page was noisy.</td><td>Built a cleaning pipeline that removes noise, splits by heading and labels each section.</td></tr>
+</table></div>
+
+<h2>What I learned</h2>
+<ul>
+<li><strong>Answers are only as good as the retrieval.</strong> Questions about modules or internships kept getting the general course overview until I added topic detection and section-aware reranking. Finding the right snippet mattered as much as choosing the model.</li>
+<li><strong>Plan for failure in real time.</strong> The avatar talks to visitors live, so it must never freeze. When lip-sync timing fails, a fallback keeps the mouth moving.</li>
+<li><strong>Compare options on the same test.</strong> Testing every model on the same questions and context made the choice clear and easy to defend.</li>
+</ul>
+
+<h2>What's next</h2>
+<ul>
+<li>Support for other diplomas, and answers in Chinese and Malay</li>
+<li>A more expressive avatar: blinking, eye movement and gestures</li>
+<li>An offline fallback model for unstable internet</li>
+<li>A dashboard of the most common questions for staff</li>
+<li>Lower response time</li>
+</ul>
+
+<h2>Tech stack</h2>
+<div class="scroll"><table>
+<tr><td>AI</td><td>DeepSeek V3, ElevenLabs</td></tr>
+<tr><td>Retrieval</td><td>Firecrawl, MiniLM-L6-v2, FAISS, Python, FastAPI</td></tr>
+<tr><td>Frontend</td><td>React, React Three Fiber, Vite, Tailwind CSS, Framer Motion</td></tr>
+<tr><td>Backend</td><td>Node.js, Rhubarb Lip Sync, ffmpeg</td></tr>
+<tr><td>3D assets</td><td>Ready Player Me, Mixamo</td></tr>
+<tr><td>Deployment</td><td>Docker, Docker Compose</td></tr>
+</table></div>
+
+<footer>
+<p>Code and setup instructions: <a href="https://github.com/ryanyongg/AI-Avatar-FYP">github.com/ryanyongg/AI-Avatar-FYP</a>. Contact: <a href="mailto:ryanyong05@gmail.com">ryanyong05@gmail.com</a></p>
+</footer>
+
+</main>
+</body>
+</html>
